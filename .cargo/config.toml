@@ -1,0 +1,7 @@
+[build]
+# Work around intermittent rustc access violations on Windows while compiling
+# Tauri's heavy windows-rs dependency graph.
+incremental = false
+
+[profile.dev.package.windows]
+debug = 0

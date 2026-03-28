@@ -1,0 +1,27 @@
+[package]
+name = "orange_note"
+version = "0.1.0"
+description = "Orange Note desktop app"
+authors = ["Codex"]
+edition = "2021"
+
+[lib]
+name = "orange_note_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.2.0", features = [] }
+
+[dependencies]
+anyhow = "1.0.99"
+chrono = { version = "0.4.42", features = ["serde"] }
+reqwest = { version = "0.12.9", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rusqlite = { version = "0.37.0", features = ["bundled"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+tauri = { version = "2.8.2", features = [] }
+tauri-plugin-dialog = "2.4.1"
+tauri-plugin-fs = "2.4.2"
+tauri-plugin-opener = "2.5.0"
+tokio = { version = "1.47.1", features = ["sync"] }
+uuid = { version = "1.18.1", features = ["v4", "serde"] }
